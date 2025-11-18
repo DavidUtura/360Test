@@ -1,0 +1,20 @@
+# IntelliJ project files
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+*.log
+
+# Operating System files
+.DS_Store
+
+# Java / build files
+*.class
+
+src/main
