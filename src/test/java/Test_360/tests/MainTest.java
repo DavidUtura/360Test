@@ -4,33 +4,33 @@ import Test_360.base.BaseTest;
 import Test_360.pages.LoginPage;
 import Test_360.pages.ContactPage;
 import Test_360.pages.CasePage;
+import org.testng.annotations.Test;
 
 public class MainTest extends BaseTest {
-    private static final String BASE_URL = "https://customerassistanceplatform.dev.uz.spaceneobank.loc/contact";
+
+    private static final String BASE_URL =
+            "https://customerassistanceplatform.dev.uz.spaceneobank.loc/contact";
     private static final String PHONE_NUMBER = "955111114";
 
-    public static void main(String[] args) {
-        MainTest test = new MainTest();
-        try {
-            test.setUp();
-            driver.get(BASE_URL);
+    @Test
+    public void fullFlowTest() throws InterruptedException {
 
-            // 1️⃣ Login
-            LoginPage loginPage = new LoginPage(driver, wait);
-            loginPage.login();
+        // გახსენი URL
+        driver.get(BASE_URL);
 
-            // 2️⃣ Search Contact
-            ContactPage contactPage = new ContactPage(driver, wait);
-            contactPage.searchContact(PHONE_NUMBER);
+        // 1️⃣ Login
+        LoginPage loginPage = new LoginPage(driver, wait);
+        loginPage.login();
 
-            // 3️⃣ Create Case
-            CasePage casePage = new CasePage(driver, wait);
-            casePage.createCase();
+        // 2️⃣ Search Contact
+        ContactPage contactPage = new ContactPage(driver, wait);
+        contactPage.searchContact(PHONE_NUMBER);
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-            test.tearDown();
-        }
+        // 3️⃣ Create Case
+        CasePage casePage = new CasePage(driver, wait);
+        casePage.createCase();
+
+        // Assertions თუ დაგჭირდება
+        // Assert.assertTrue(condition);
     }
 }
